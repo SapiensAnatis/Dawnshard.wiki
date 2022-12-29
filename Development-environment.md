@@ -44,3 +44,7 @@ Sometimes the container crashes on startup due to issues with the development ce
 ### Postgres container crashes on startup 
 
 This is possibly due to database credential issues -- did you set up .env as described at the start of this guide? Alternatively the database is persisted with docker-compose and if the credentials are changed after it has been created then these will now be invalid. To address this, delete the dragaliaapi-pgdata volume in Docker and the database will be recreated on next startup.
+
+### Traffic is not being routed via mitmproxy
+
+If you start the game and encounter a 'communication error' or the End of Service screen shows, there may be issues routing traffic via mitmproxy. Check that the certificate is in your emulator's user store.
