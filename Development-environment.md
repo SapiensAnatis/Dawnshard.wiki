@@ -24,7 +24,7 @@ Once you have the patched APK files, you will need to set up an emulator. The re
 
 ### mitmproxy
 
-Because the above patches don't change the url as Dragalipatch does, the connection to the server is achieved by routing traffic away from the official servers via mitmproxy using a [Python script extension](https://gist.github.com/SapiensAnatis/3d034e652ba41b6eea5d1c2b47316b27). **It is highly recommended to install mitmproxy via `pip` to ensure compatibility with Python`. The script simply redirects all urls matching Dragalia traffic to `localhost:5000`.
+Because the above patches don't change the url as Dragalipatch does, the connection to the server is achieved by routing traffic away from the official servers via mitmproxy using a [Python script extension](https://gist.github.com/SapiensAnatis/3d034e652ba41b6eea5d1c2b47316b27). **It is highly recommended to install mitmproxy via `pip` to ensure compatibility with Python***. The script simply redirects all urls matching Dragalia traffic to `localhost:5000`.
 
 You will need to run mitmproxy on your local machine and then set up your emulator to proxy via `<local IP address of mitmproxy runner>:8080`. This can be done via `adb shell settings put global http_proxy xxx.xxx.x.xxx:8080`. You will also need to install the mitmproxy certificates by navigating to `mitm.it` in a browser on the proxied device and following the instructions. This may be tricky on WSA as it doesn't expose an easy way of accessing Android settings to install certificates; it may be necessary to do it via ADB. Here are some commands that should work (courtesy of Ceris):
 
