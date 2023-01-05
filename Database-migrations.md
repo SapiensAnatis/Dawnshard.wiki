@@ -4,7 +4,7 @@ Whenever a change to the database model is made, it is necessary to generate a m
 
 ## Creating a migration
 
-Due to the split-project setup of the solution, additional arguments need to be passed to `dotnet ef migrations add`. It needs `-s` to specify the startup project as `DragaliaAPI.csproj` due to this project having `ApiContext` in the service container, but it also needs `-p` to specify `DragaliaAPI.Database.csproj` as the project containing the database model. You can skip one of these arguments by running the `dotnet ef` command inside either the main project folder or the database project folder, and then you only have to supply the relative path to the other project file. For example, from the main project folder:
+Due to the split-project setup of the solution, additional arguments need to be passed to `dotnet ef migrations add`. It needs `-s` to specify the startup project as `DragaliaAPI.csproj` due to this project having `ApiContext` in the service container, but it also needs `-p` to specify `DragaliaAPI.Database.csproj` as the project containing the database model. You can skip one of these arguments by running the `dotnet ef` command inside either the main project folder or the database project folder, and then you only have to supply the relative path to the other project file. For example, from the database project folder you can run:
 
 ```dotnet ef migrations add name -s ..\DragaliaAPI\DragaliaAPI.csproj```
 
