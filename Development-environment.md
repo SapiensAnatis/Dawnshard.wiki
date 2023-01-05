@@ -16,7 +16,9 @@ Currently the development set-up for clients uses a patch that disables encrypti
 
 ### Patched apk files
 
-The first step is to patch an APK of the game to remove transport encryption as well as the emulator and root checks. Xdelta patches for this can be found [here](https://mega.nz/file/tBRwFJTD#93a9tGhzQb4PSqMchkeCMlr9XyEMWKCGwTFwO8blcW8). While there exists [an excellent tool by LukeFZ](https://github.com/lukeFZ/dragalipatch) to patch Dragalia Lost to connect to server emulators, it appears that the game doesn't accept URLs with ports (e.g. `localhost:5000`) as valid URLs.
+The first step is to patch an APK of the game to remove transport encryption as well as the emulator and root checks. Xdelta patches for this can be found [here](https://mega.nz/file/tBRwFJTD#93a9tGhzQb4PSqMchkeCMlr9XyEMWKCGwTFwO8blcW8). While there exists [an excellent tool by LukeFZ](https://github.com/lukeFZ/dragalipatch) to patch Dragalia Lost to connect to server emulators, it appears that the game doesn't accept URLs with ports (e.g. `localhost:5000`) as valid URLs. 
+
+Another option is to run Dragalipatch with your PCs local IP but change `docker-compose.yml` to run on port 80 and port 443. This will allow your local IP address to resolve to the server. Then enter e.g. `http://192.168.1.104` intom Dragalipatch. Note that the `http` is important to stop the game from using https, which will encounter issues connecting from an external device without the ASP.NET developer certificates. If you do this you **must** also run the server locally while the patching occurs, so that Dragaliaptch can reach `/dragalipatch/config` and disable the new login mechanism. 
 
 ### Emulator
 
@@ -26,14 +28,14 @@ Once you have the patched APK files, you will need to set up an emulator. The re
 
 Because the above patches don't change the url as Dragalipatch does, the connection to the server is achieved by routing traffic away from the official servers via mitmproxy using a [Python script extension](https://gist.github.com/SapiensAnatis/3d034e652ba41b6eea5d1c2b47316b27). If you did not previously install mitmproxy via pip (i.e. you used the Windows installer) then you should also install it via pip so that the script can import the mitmproxy library. The script simply redirects all urls matching Dragalia traffic to `localhost:5000`.
 
-You will need to run mitmproxy on your local machine and then set up your emulator to proxy via `<local IP address of mitmproxy runner>:8080`. This can be done via `adb shell settings put global http_proxy xxx.xxx.x.xxx:8080`. You will also need to install the mitmproxy certificates by navigating to `mitm.it` in a browser on the proxied device and following the instructions. This may be tricky on WSA as it doesn't expose an easy way of accessing Android settings to install certificates; it may be necessary to do it via ADB. Here are some commands that should work (courtesy of Ceris):
+You will need to run mitmproxy on your local machine and then set up your emulator to proxy via `<local IP address of mitmproxy runner>:8080`. This can be done via `adb shell settings put global http_proxy xxx.xxx.x.xxx:8080`. You will also need to install the mitmproxy certificates by navigating to `mitm.it` in a browser on the proxied device and following the instructions. This may be tricky on WSA as it doesn't expose an easy way of accessing Android settings. The following steps should work:
 
-```
-adb push <cert> <path on device>
-adb shell am start -n com.android.certinstaller/.CertInstallerMain -a android.intent.action.VIEW -t application/x-x509-ca-cert -d file://path/on/device.cer
-<install userland / set up MITMProxy>
-adb shell settings put global http_proxy <proxy address>:<proxy port>
-```
+- install a web browser like Firefox via APK 
+- download the certificates by visiting mitm.it while connected to the proxy, 
+- use an app such as Activity Launcher to access the settings
+- install a CA certificate in Security (**NOT** VPN or Wi-Fi certificate)
+
+If you have access to Magisk, you may also find [this module](https://github.com/NVISOsecurity/MagiskTrustUserCerts) helpful to enable more websites to be accessed via mitmproxy.
 
 ## Troubleshooting
 
