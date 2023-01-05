@@ -10,10 +10,10 @@ Due to the split-project setup of the solution, additional arguments need to be 
 
 ## Naming convention
 
-Migrations should be named after the version they are applied against, and there is then a suffixed number to differentiate subsequent migrations in a version. For example:
+Migrations should be named after the version they are applied against, and there is then a suffixed number to differentiate subsequent migrations in a version. Note that the EF Core tools will automatically prefix a timestamp. For example:
 
 ```
-20221223145417_1-0-0_alpha_1
+20221223145417_1-0-0_alpha_1 (given name: 1-0-0_alpha_1)
 20221223145417_1-0-0_alpha_2
 20221223145417_1-0-0_alpha_3
 
