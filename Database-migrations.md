@@ -1,5 +1,3 @@
-# Migrations
-
 Whenever a change to the database model is made, it is necessary to generate a migration using the [EF Core tools](https://learn.microsoft.com/en-us/ef/core/cli/dotnet). This allows for the database schema to be updated based on the new model. 
 
 ## Creating a migration
