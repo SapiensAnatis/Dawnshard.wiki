@@ -5,3 +5,5 @@ Welcome to the DragaliaAPI wiki!
 [Setting up a development environment](wiki/Development-environment)
 
 ## Contributing best practices
+
+[Database migrations](wiki/Database-migrations)
