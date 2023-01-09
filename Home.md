@@ -7,5 +7,5 @@ Welcome to the DragaliaAPI wiki!
 ## Contributing
 
 - [Database migrations](wiki/Database-migrations)
-- [How to add a new endpoint](/wiki/How-to-add-a-new-endpoint)
-- [Infrastructure](/wiki/Infrastructure)
+- [How to add a new endpoint](wiki/How-to-add-a-new-endpoint)
+- [Infrastructure](wiki/Infrastructure)
