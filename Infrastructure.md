@@ -11,16 +11,16 @@ All controllers should inherit from this. It provides two things:
 
 DragaliaResponse is a custom type that wraps the actual content of the response in the characteristic manner that the client expects. The following example is from `/tool/get_service_status`. 
 
-    ```json
-    {
-        "data_headers": {
-            "result_code": 1
-        },
-        "data": {
-            "service_status": 1
-        }
+```json
+{
+    "data_headers": {
+        "result_code": 1
+    },
+    "data": {
+        "service_status": 1
     }
-    ```
+}
+```
 
 Every endpoint has a `data_headers` key containing a `result_code`, which is 1 for success. The actual interesting content of the endpoint is usually in `data`. However, to return the above response, only the following code is required:
 
