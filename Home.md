@@ -4,6 +4,8 @@ Welcome to the DragaliaAPI wiki!
 
 [Setting up a development environment](wiki/Development-environment)
 
-## Contributing best practices
+## Contributing
 
 [Database migrations](wiki/Database-migrations)
+[How to add a new endpoint](/wiki/How-to-add-a-new-endpoint)
+[Infrastructure](/wiki/Infrastructure)
