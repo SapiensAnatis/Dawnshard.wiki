@@ -7,7 +7,7 @@ Endpoints are added via controllers, which handle routes. Let's look at /fort/ge
 2. The method is marked with `[HttpPost("fort")]`. This defines an endpoint which you can contact via POST (the game uses this method for virtually all of its requests). The method signature is `public async Task<DragaliaResult>`.
    1. It is async because it has to do a database query, which is an operation that is not instant. 
 
-   2. It returns `DragaliaResult`. For more info on this type see the [Infrastructure](wiki/Infrastructure) page.
+   2. It returns `DragaliaResult`. For more info on this type see the [Infrastructure](Infrastructure) page.
 
 3. The actual method performs an asynchronous database query via the IFortRepository which it receives via dependency injection. 
 
