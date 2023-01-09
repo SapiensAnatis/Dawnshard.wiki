@@ -7,16 +7,13 @@ Endpoints are added via controllers, which handle routes. Let's look at /fort/ge
 2. The method is marked with `[HttpPost("fort")]`. This defines an endpoint which you can contact via POST (the game uses this method for virtually all of its requests). The method signature is `public async Task<DragaliaResult>`.
    1. It is async because it has to do a database query, which is an operation that is not instant. 
 
-   2. It returns `DragaliaResult` is a type defined in `GlobalUsings.cs`:
-
-        `global using DragaliaResult = Microsoft.AspNetCore.Mvc.ActionResult<DragaliaAPI.Models.DragaliaResponse<object>>;`
-      
-      `ActionResult` defines a response that contains a body in ASP.NET. DragaliaResponse is a custom type that wraps the actual content of the response like so:
-
+   2. It returns `DragaliaResult`. For more info on this type see the [Infrastructure](/wiki/Infrastructure) page.
 
 3. The actual method performs an asynchronous database query via the IFortRepository which it receives via dependency injection. 
+
+  1. It is preferred that methods perform database queries via use of the repository layer, rather than injecting ApiContext. This makes it possible to unit test controllers via the use of mock repositories, and allows any repository methods to be tested in isolation using an in-memory database. 
 
 
 ## Database queries
 
-These should always be done asynchronously. This is why the GetData method returns a Task<Dragali
+These should always be done asynchronously.
