@@ -84,4 +84,4 @@ The client keeps track of the user's savefile by loading it from /load/index, an
 
 ## PlayerDetailsService
 
-This is a service that can be injected anywhere to provide access to the account ID and viewer ID via use of `IHttpContextAccessor`, which is the same mechanism as in `DragaliaControllerBase`. Use this in new repositories and services to avoid repeatedly passing these variables down and simplify your method signatures.
+This is a service that can be injected anywhere to provide access to the account ID and viewer ID via use of `IHttpContextAccessor`, which is the same mechanism as in `DragaliaControllerBase`. This works because scoped services (like this one) have a lifetime equal to that of the request, and these services are initialized using the claims generated after authenticating the request. Use this in new repositories and services to avoid repeatedly passing these variables down and simplify your method signatures.
