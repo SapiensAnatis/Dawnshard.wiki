@@ -81,3 +81,7 @@ Errors are shown to the client via passing a `result_code` in `data_headers` tha
 ## UpdateDataService
 
 The client keeps track of the user's savefile by loading it from /load/index, and then updates it if an endpoint returns changed data in an update_data_list. UpdateDataService is a tool that automates the creation of these objects by examining the EntityFramework change tracker -- before you call `.SaveChanges()`, every change you have made to the database is stored in the tracker. This maps nicely onto the purpose of the update_data_list, and allows us to send them without having to reconstruct every action taken to the database.
+
+## PlayerDetailsService
+
+This is a service that can be injected anywhere to provide access to the account ID and viewer ID via use of `IHttpContextAccessor`, which is the same mechanism as in `DragaliaControllerBase`. Use this in new repositories and services to avoid repeatedly passing these variables down and simplify your method signatures.
