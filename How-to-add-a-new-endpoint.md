@@ -13,6 +13,8 @@ Endpoints are added via controllers, which handle routes. Let's look at /fort/ge
 
   1. It is preferred that methods perform database queries via use of the repository layer, rather than injecting ApiContext. This makes it possible to unit test controllers via the use of mock repositories, and allows any repository methods to be tested in isolation using an in-memory database. 
 
+  2. For methods implementing complicated logic, this should be extracted into a service which in turn calls the database layer as necessary. This allows for code to be reused and services are often easier to test than controllers.
+
 
 ## Database queries
 
