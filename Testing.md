@@ -1,4 +1,4 @@
-All new code should have good test coverage and, if it is a new feature, feature integration and unit tests.
+All new code should have good test coverage and feature integration and unit tests.
 
 The main tools used for testing in this repository are XUnit, Moq, and FluentAssertions.
 
