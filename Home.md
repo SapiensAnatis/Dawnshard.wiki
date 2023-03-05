@@ -9,3 +9,4 @@ Welcome to the DragaliaAPI wiki!
 - [Database migrations](wiki/Database-migrations)
 - [How to add a new endpoint](wiki/How-to-add-a-new-endpoint)
 - [Infrastructure](wiki/Infrastructure)
+- [Testing](wiki/Testing)
