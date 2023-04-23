@@ -6,7 +6,7 @@ Start by cloning the repository into a directory of your choosing. Docker Compos
 
 Once you have cloned the repository, copy `.env.default` to `.env` and choose a database username and password, and a developer token. The developer token is expected in the Authorization header of any requests that want to import or delete a savefile.
 
-You should then be able to run the server by running 'Docker Compose' in the top toolbar in Visual Studio (or `docker compose up` if using the CLI/an IDE which doesn't support container tools). Verify that all 3 containers start up properly and that they appear healthy. The server should now be live on `localhost:5000` -- try navigating to `localhost:5000/health` in your browser. If it says 'Healthy' this means that the app has successfully started and can connect to the database and Redis.
+You should then be able to run the server by running 'Docker Compose' in the top toolbar in Visual Studio (or `docker compose up -f docker-compose.yml -f docker-compose.override.yml -d` if using the CLI/an IDE which doesn't support container tools). Verify that all 3 containers start up properly and that they appear healthy. The server should now be live on `localhost` -- try navigating to `localhost/health` in your browser. If it says 'Healthy' this means that the app has successfully started and can connect to the database and Redis.
 
 ## Setting up a client
 
