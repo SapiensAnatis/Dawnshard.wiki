@@ -10,3 +10,7 @@ Welcome to the DragaliaAPI wiki!
 - [How to add a new endpoint](wiki/How-to-add-a-new-endpoint)
 - [Infrastructure](wiki/Infrastructure)
 - [Testing](wiki/Testing)
+
+## Photon (co-op)
+
+- [Setting up Photon Server](wiki/Setting-up-Photon-server)

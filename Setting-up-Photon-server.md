@@ -2,10 +2,142 @@ Photon is the technology used to provide co-op functionality for the game. It is
 
 The steps below detail how to set up a Photon server to work with the project, either for local development or production. Note that if you want to run the Photon server for local development, the solution is configured to expect the server SDK placed in the root of the repository (it is git ignored for licensing reasons).
 
+The below instructions are for [v2.0.0](https://github.com/SapiensAnatis/Dawnshard/releases/tag/plugin%40v2.0.0) of the plugin.
+
 ## How to set up a Photon server
 
 ### Part 1: Configuring Photon Server
 
 1. Follow the [instructions from the Photon documentation](https://doc.photonengine.com/server/current/getting-started/photon-server-in-5min#ip_address_config) to setting up the server. Pay particular attention to step 7 if you intend to expose the server on a public or local IP address.
-2. Install the plugin, by editing `LoadBalancing/GameServer/bin/plugin.config`. Below is a sample configuration:
-  
+2. Place the plugin binary files in `Plugins/GluonPlugin/<VERSION>/bin`.
+3. Install the plugin, by editing `LoadBalancing/GameServer/bin/plugin.config`. Below is a sample configuration:
+
+```xml
+<root>
+    <PluginSettings Enabled="True">
+        <Plugins>
+        <Plugin
+            Name="GluonPlugin"
+            VERSION="1"
+            AssemblyName="DragaliaAPI.Photon.Plugin.dll"
+            Type="DragaliaAPI.Photon.Plugin.GluonPluginFactory"
+            ApiServerUrl="https://dawnshard.co.uk/"
+            StateManagerUrl="https://photonstatemanager.dawnshard.co.uk/"
+            DungeonRecordMultiEndpoint="dungeon_record/record_multi"
+            ReplayTimeoutSeconds="30" 
+            BearerToken="yourtoken" />
+        </Plugins>
+    </PluginSettings>
+</root>
+```
+
+The config values have the following meanings:
+
+| Key                     | Explanation                                                                                         |
+| ----------------------- | --------------------------------------------------------------------------------------------------- |
+| Name                    | Do not change. Name of the plugin as sent to the Dragalia client.                                   |
+| Version                 | Plugin version -- will look in Plugins/GluonPlugin/1/bin for binary files. Can be hot reloaded.    |
+| AssemblyName            | Do not change. Plugin assembly name.                                                                |
+| Type                    | Do not change. Plugin factory type name.                                                            |
+| ApiServerUrl            | URL of the main API server. Used to make requests for party data.                                   |
+| StateManagerUrl         | URL of hosted room state manager (e.g. DragaliaAPI.Photon.StateManager)                             |
+| DungeonRecordMultiEndpoint | Endpoint to call on behalf of players when clearing a quest                                      |
+| ReplayTimeoutSeconds    | The number of seconds players have to confirm whether they want to play again after a clear         |
+| BearerToken             | Token to embed in Authorization header when making requests to the state manager                    |
+
+4. Update LoadBalancing/GameServer/bin/GameServer.xml.config to increase the maximum property size:
+
+```xml
+<Limits>
+    <Inbound>
+        <EventCache>
+        <EventsCount>100000</EventsCount>
+        <SlicesCount>1000</SlicesCount>
+        <ActorEventsCount>100000</ActorEventsCount>
+        </EventCache>
+
+        <Properties>
+        <MaxPropertiesSizePerGame>510000</MaxPropertiesSizePerGame>
+        <MaxPropertiesSizePerRequest>9000000</MaxPropertiesSizePerRequest>
+        </Properties>
+        <Operations>
+        </Operations>
+    </Inbound>
+</Limits>
+```
+
+5. If deploying in production, follow best practices such as:
+   - disabling debug logging
+   - disabling console logging
+
+### Part 2: Configuring the state manager
+
+The state manager application should be comparitively easy to deploy. It is a Docker container that expects to be deployed alongside a `redis/redis-stack` image. See the `docker-compose.yml` file in the repository for reference. It does not need to be on the same server as Photon.
+
+It expects an environment variable, `PHOTON_TOKEN`, to match that which is configured in `plugin.config` above, so as to authenticate requests from the Photon server. A sample Docker compose file could look like:
+
+```yaml
+version: "3.4"
+
+services:
+  photonstatemanager:
+    hostname: photonstatemanager
+    image: sapiensanatis/dragalia-api-statemanager:latest
+    ports:
+      - "3000:80"
+    environment:
+      PHOTON_TOKEN: yourtoken
+
+  redis:
+    hostname: redis
+    image: redis/redis-stack-server
+```
+
+In `appsettings.json` configure the following values:
+
+- `$.SeqOptions`: set up your Seq logging config, or leave it disabled if you don't want to log to Seq.
+- `$.ConnectionStrings.Redis`: set up your Redis Stack connection string. The default will suffice if using docker-compose with the default networking.
+- `$.RedisOptions.KeyExpiryTimeMins`: this can be changed to control the time after which rooms naturally expire in Redis.
+
+### Part 3: Configuring the main API server
+
+In the main API `appsettings.json`, configure the following values in `$.PhotonOptions`:
+
+- `ServerUrl`: the Photon server URL. Must end with :5055 due to Dragalia using a legacy client.
+- `StateManagerUrl` the Photon state manager URL.
+
+Configure the following environment variables:
+
+- `PHOTON_TOKEN`: the same photon token as the plugin and state manager use. Used to authenticate requests from Photon.
+
+#### Other servers
+
+If you are not using DragaliaAPI / Dawnshard as your main API server, you will need to implement the following endpoints:
+
+- `/heroparam/batch`: Get party information based on the list of viewer IDs and party numbers in the request body. See [HeroParamService.cs](https://github.com/SapiensAnatis/Dawnshard/blob/develop/DragaliaAPI/Services/Photon/HeroParamService.cs).
+- `/matching/get_room_list`: Get a list of all open rooms. Typically can call `/get/gamelist` on the state manager.
+  - Additional work must be done by the API server to populate fields such as host lead character. See [MatchingService.cs](https://github.com/SapiensAnatis/Dawnshard/blob/develop/DragaliaAPI/Services/Photon/MatchingService.cs).
+- `/matching/get_room_list_by_quest_id`: Get a list of open rooms for a quest. Can call `/get/gamelist?questId=XXXXX` on the state manager.
+- `/matching/get_room_name`: Get a private room based on the passcode. Can call `/get/byid/{id}` on the state manager.
+
+Additionally:
+
+- You must set `is_host` correctly in `/dungeon_start/start_multi` and `/dungeon_record/record_multi`. The state manager provides an endpoint: `GET ishost/<viewerid>` returning a JSON boolean to help with this.
+- `/dungeon_record/record_multi` must be able to accept requests from the Photon server. It will provide an `Authorization Bearer <PHOTON_TOKEN>` header, as well as `Auth-ViewerId` for authentication.
+
+## Plugin upgrades
+
+### v1 -> v2.0.0
+
+- New configuration properties:
+   - DungeonRecordMultiEndpoint 
+   - ReplayTimeoutSeconds    
+- Removed configuration properties
+   - GameCreateEndpoint
+   - GameCloseEndpoint
+   - GameJoinEndpoint
+   - GameLeaveEndpoint
+   - EntryConditionsEndpoint
+   - MatchingTypeEndpoint
+- Must set `is_host` correctly in /dungeon_record/record and /dungeon_start/start
+- Must allow main API server to receive Photon requests to /dungeon_record/record
