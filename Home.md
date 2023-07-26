@@ -14,3 +14,7 @@ Welcome to the DragaliaAPI wiki!
 ## Photon (co-op)
 
 - [Setting up Photon Server](wiki/Setting-up-Photon-server)
+
+## Useful resources
+
+- [Test savefiles](wiki/Test-savefiles)
