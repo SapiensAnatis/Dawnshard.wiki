@@ -140,4 +140,4 @@ Additionally:
    - EntryConditionsEndpoint
    - MatchingTypeEndpoint
 - Must set `is_host` correctly in /dungeon_record/record and /dungeon_start/start
-- Must allow main API server to receive Photon requests to /dungeon_record/record
+- Must allow main API server to receive Photon requests to /dungeon_record/record_multi
