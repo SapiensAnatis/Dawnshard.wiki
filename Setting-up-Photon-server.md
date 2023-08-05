@@ -122,7 +122,7 @@ If you are not using DragaliaAPI / Dawnshard as your main API server, you will n
 
 Additionally:
 
-- You must set `is_host` correctly in `/dungeon_start/start_multi` and `/dungeon_record/record_multi`. The state manager provides an endpoint: `GET ishost/<viewerid>` returning a JSON boolean to help with this.
+- You must set `is_host` correctly in `/dungeon_start/start_multi` and `/dungeon_record/record_multi`. The state manager provides an endpoint: `GET /get/ishost/<viewerid>` returning a JSON boolean to help with this.
 - `/dungeon_record/record_multi` must be able to accept requests from the Photon server. It will provide an `Authorization Bearer <PHOTON_TOKEN>` header, as well as `Auth-ViewerId` for authentication.
 
 ## Plugin upgrades
