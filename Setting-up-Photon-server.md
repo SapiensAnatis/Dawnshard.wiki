@@ -2,7 +2,13 @@ Photon is the technology used to provide co-op functionality for the game. It is
 
 The steps below detail how to set up a Photon server to work with the project, either for local development or production. Note that if you want to run the Photon server for local development, the solution is configured to expect the server SDK placed in the root of the repository (it is git ignored for licensing reasons).
 
-The below instructions are for [v2.1.0](https://github.com/SapiensAnatis/Dawnshard/releases/tag/plugin%40v2.0.0) of the plugin.
+The below instructions are for [v2.1.0](https://github.com/SapiensAnatis/Dawnshard/releases/tag/plugin%40v2.1.0) of the plugin.
+
+## How to build the plugin
+
+The plugin can be compiled from the source code provided from each release, but you must first add a reference to PhotonHivePlugin.dll, which can be downloaded as part of the [Plugins SDK](https://www.photonengine.com/sdks#server-sdkserverserverplugin) from Photon's website. Builds of the plugin are not provided with the releases to avoid redistributing this proprietary component.
+
+Ensure the plugin is compiled in Release mode before deploying to production.
 
 ## How to set up a Photon server
 
