@@ -73,6 +73,7 @@ The config values have the following meanings:
 ```
 
 5. If deploying in production, follow best practices such as:
+
    - disable debug logging
    - remove the console log appender
    - change the AuthToken from the default on all 3 servers
