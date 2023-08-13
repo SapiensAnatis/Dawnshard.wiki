@@ -134,6 +134,7 @@ Additionally:
 
 - You must set `is_host` correctly in `/dungeon_start/start_multi`, `/dungeon/fail`, and `/dungeon_record/record_multi`. The state manager provides an endpoint: `GET /get/ishost/<viewerid>` returning a response body of `true` or `false` (JSON scalar) to help with this.
 - `/dungeon_record/record_multi` must be able to accept requests from the Photon server. The Photon server will provide an `Authorization Bearer <PHOTON_TOKEN>` header, as well as `Auth-ViewerId` for authentication.
+- To populate `helper_list` in the record/fail endpoints, you can get a player's current room using `GET /ByViewerId/<viewerId>`, then map the returned `Players` with their lead unit / friend info.
 
 ## Plugin upgrades
 
