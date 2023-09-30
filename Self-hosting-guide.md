@@ -1,12 +1,44 @@
 Here is a quick guide for getting started with a self hosting setup. This guide focuses on Windows, but most of the steps should be generally applicable to other operating systems.
 
-## Cloning and running the repository
+## Starting up the server.
 
 1. Install dependencies. On Windows, [Docker Desktop](https://www.docker.com/products/docker-desktop/) is required to set up Docker and run Linux containers.
-2. Get a copy of the code. If you are looking to contribute to the server code, use `git clone`, otherwise you can download the ZIP file using the button on GitHub and extract it. 
-3. Navigate to the folder in which you have extracted / cloned the code in a file explorer.
-4. Make a copy of the `.env.default` file and name it `.env`.
-5. In the `.env` file, configure the variables. For a simple setup, only `POSTGRES_USER`, `POSTGRES_PASSWORD`, and `DEVELOPER_TOKEN` are required. An example file might look like this:
+2. Create a folder for the server files.
+3. Create a file called `docker-compose.yml`, with the following content:
+
+```yaml
+version: '3.4'
+
+volumes:
+  pgdata:
+
+services:
+  dragaliaapi:
+    image: ghcr.io/sapiensanatis/dragalia-api:latest
+    environment:
+      - ASPNETCORE_URLS=http://+:80
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "80:80"
+    links:
+      - postgres
+    env_file:
+      - .env
+
+  postgres:
+    hostname: postgres
+    image: postgres:latest
+    env_file:
+      - .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    hostname: redis
+    image: redis/redis-stack
+```
+
+4. Make a file next to the `docker-compose.yaml` called `.env`. Populate it with credentials from the server, like in the below example, but choose your own values. Do **not** copy and paste these ones, especially if your instance will be accessible via the Internet.
 
 ```env
 POSTGRES_USER=alberius
@@ -16,8 +48,7 @@ DEVELOPER_TOKEN=token
 
 6. Open a command-line inside the folder.
 7. Run the command `docker compose -f docker-compose.yml -f docker-compose.override.yml up -d`.
-   - For developers, it is much easier to open the solution and use the container tools in an IDE like Visual Studio or JetBrains Rider to deploy and test your changes.
-8. Check all four containers have started correctly, and that there are no errors in the logs.
+8. Using Docker Desktop, check all containers have started correctly, and that there are no errors in the logs.
 9. Check that the server is healthy by using a browser to navigate to `http://localhost/health`. It should return the text `Healthy`.
 
 
