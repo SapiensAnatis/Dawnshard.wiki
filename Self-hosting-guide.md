@@ -5,7 +5,7 @@ Here is a quick guide for getting started with a self hosting setup. This guide 
 1. Install dependencies. On Windows, [Docker Desktop](https://www.docker.com/products/docker-desktop/) is required to set up Docker and run Linux containers.
 2. Get a copy of the code. If you are looking to contribute to the server code, use `git clone`, otherwise you can download the ZIP file using the button on GitHub and extract it. 
 3. Navigate to the folder in which you have extracted / cloned the code in a file explorer.
-4. Make a copy of the `.env.default` file and name it `.env`
+4. Make a copy of the `.env.default` file and name it `.env`.
 5. In the `.env` file, configure the variables. For a simple setup, only `POSTGRES_USER`, `POSTGRES_PASSWORD`, and `DEVELOPER_TOKEN` are required. An example file might look like this:
 
 ```env
@@ -14,11 +14,11 @@ POSTGRES_PASSWORD=midgardsormr
 DEVELOPER_TOKEN=token
 ```
 
-6. Open a command-line inside the repository root folder
-7. Run the command `docker compose -f docker-compose.yml -f docker-compose.override.yml up -d`
+6. Open a command-line inside the folder.
+7. Run the command `docker compose -f docker-compose.yml -f docker-compose.override.yml up -d`.
    - For developers, it is much easier to open the solution and use the container tools in an IDE like Visual Studio or JetBrains Rider to deploy and test your changes.
-8. Check all four containers have started correctly, and that there are no errors in the logs
-9. You should now be able to type `localhost` into a browser and be taken to the Dawnshard website.
+8. Check all four containers have started correctly, and that there are no errors in the logs.
+9. Check that the server is healthy by using a browser to navigate to `http://localhost/health`. It should return the text `Healthy`.
 
 
 ## Setting up a client
