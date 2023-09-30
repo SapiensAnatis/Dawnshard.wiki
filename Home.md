@@ -2,7 +2,7 @@ Welcome to the DragaliaAPI wiki!
 
 ## Development environment
 
-- [Setting up a development environment](wiki/Development-environment)
+- [Self hosting guide](wiki/Self-hosting-guide)
 
 ## Contributing
 
