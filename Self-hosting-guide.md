@@ -47,7 +47,7 @@ DEVELOPER_TOKEN=token
 ```
 
 6. Open a command-line inside the folder.
-7. Run the command `docker compose -f docker-compose.yml -f docker-compose.override.yml up -d`.
+7. Run the command `docker compose -f docker-compose.yml up -d`.
 8. Using Docker Desktop, check all containers have started correctly, and that there are no errors in the logs.
 9. Check that the server is healthy by using a browser to navigate to `http://localhost/health`. It should return the text `Healthy`.
 
