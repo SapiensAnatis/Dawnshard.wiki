@@ -1,3 +1,5 @@
+**THE FREE 100 CCU PHOTON LICENSE HAS BEEN DISCONTINUED AS OF SEPTEMBER 2023. It is not possible to configure co-op unless you purchase a license or have a Photon Circle membership.**
+
 Photon is the technology used to provide co-op functionality for the game. It is a peer-to-peer system with the server acting as one peer. Dragalia makes use of a custom plugin attached to the Photon Server product to manage game state; client expect to receive particular properties and events from the server. The code for the plugin is in the monorepo in DragaliaAPI.Photon.Plugin.
 
 The steps below detail how to set up a Photon server to work with the project, either for local development or production. Note that if you want to run the Photon server for local development, the solution is configured to expect the server SDK placed in the root of the repository (it is git ignored for licensing reasons).
