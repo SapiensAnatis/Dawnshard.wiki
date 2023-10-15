@@ -3,7 +3,7 @@ Welcome to the DragaliaAPI wiki!
 ## Self-hosting
 
 - [Self hosting guide](wiki/Self-hosting-guide)
-
+- [Admin tools](wiki/Admin-tools)
 
 ## Contributing
 
