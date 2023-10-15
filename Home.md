@@ -1,11 +1,13 @@
 Welcome to the DragaliaAPI wiki!
 
-## Development environment
+## Self-hosting
 
 - [Self hosting guide](wiki/Self-hosting-guide)
 
+
 ## Contributing
 
+- [Development environment](wiki/Development-environment)
 - [Database migrations](wiki/Database-migrations)
 - [How to add a new endpoint](wiki/How-to-add-a-new-endpoint)
 - [Infrastructure](wiki/Infrastructure)
