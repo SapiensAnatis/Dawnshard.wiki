@@ -16,6 +16,10 @@ The docker-compose file will start the server on port 80, so you can use Dragali
 
 ## Troubleshooting
 
+### Failed to connect to the database after 5 attempts
+
+Check that the postgres container has started properly and check its logs. If there are authentication failures, the credentials in .env may be wrong -- try deleting the `pgdata` volume and restarting the compose to recreate the database from scratch.
+
 ### Postgres container crashes on startup 
 
 This is possibly due to database credential issues -- did you set up .env as described at the start of this guide? Alternatively the database is persisted with docker-compose and if the credentials are changed after it has been created then these will now be invalid. To address this, delete the dragaliaapi-pgdata volume in Docker and the database will be recreated on next startup.
