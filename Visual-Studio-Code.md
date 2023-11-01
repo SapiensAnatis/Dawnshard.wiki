@@ -2,7 +2,13 @@
 
 If you cannot use Visual Studio or JetBrains Rider, Visual Studio Code can work as an IDE.
 
-First, start the support containers using the command palette and run `Docker Compose Up - Select Services`. Select `docker-compose.yml` and tick every service except `dragaliaapi`.
+Firstly, install the necessary extensions. You will need the following extensions:
+
+- [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit)
+- [Docker](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker)
+- [CSharpier](https://marketplace.visualstudio.com/items?itemName=csharpier.csharpier-vscode)
+
+Secondly, start the support containers using the command palette and run `Docker Compose Up - Select Services`. Select `docker-compose.yml` and tick every service except `dragaliaapi`.
 
 Then, add the following config files to the `.vscode` folder.
 
