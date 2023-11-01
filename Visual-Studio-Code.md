@@ -1,6 +1,10 @@
 # Visual Studio Code
 
-If you cannot use Visual Studio or JetBrains Rider, Visual Studio Code can work as an IDE using the following config files:
+If you cannot use Visual Studio or JetBrains Rider, Visual Studio Code can work as an IDE.
+
+First, start the support containers using the command palette and run `Docker Compose Up - Select Services`. Select `docker-compose.yml` and tick every service except `dragaliaapi`.
+
+Then, add the following config files to the `.vscode` folder.
 
 `launch.json`:
 
