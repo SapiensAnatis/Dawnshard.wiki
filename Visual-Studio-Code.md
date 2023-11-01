@@ -83,3 +83,5 @@ Then, add the following config files to the `.vscode` folder.
     ]
 }
 ```
+
+After that, you should be able to start up the container like any other build task.
