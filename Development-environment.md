@@ -2,9 +2,14 @@ Here is a quick guide for getting started with a development environment to cont
 
 ## Cloning and running the repository
 
-Start by cloning the repository into a directory of your choosing. Docker Compose is used to run the repository locally. On Windows, the recommended setup is Visual Studio as an IDE and Docker Desktop which enables debugging in containers. JetBrains Rider also supports container debugging features. Both IDEs should detect the docker compose file automatically.
+Start by cloning the repository into a directory of your choosing. Docker Compose is used to run the repository locally. 
 
-If neither IDE can be used, see [here](./Visual-Studio-Code) for Visual Studio Code instructions
+Then, open the solution in an IDE of your choice. Here are some suggestions:
+
+- Visual Studio Community (free / Windows only). Should work out of the box.
+- JetBrains Rider (paid / cross-platform). You may need to add a Docker Compose profile.
+- Visual Studio Code (free / cross-platform). See [here](./Visual-Studio-Code) for setup. 
+
 
 Once you have cloned the repository, copy `.env.default` to `.env` and choose a database username and password, and a developer token. The developer token is expected in the Authorization header of any requests that want to import or delete a savefile.
 
