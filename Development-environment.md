@@ -2,7 +2,9 @@ Here is a quick guide for getting started with a development environment to cont
 
 ## Cloning and running the repository
 
-Start by cloning the repository into a directory of your choosing. Docker Compose is used to run the repository locally. 
+Start by cloning the repository into a directory of your choosing.
+
+Once you have cloned the repository, copy `.env.default` to `.env` and choose a database username and password, and a developer token. The developer token is expected in the Authorization header of any requests that want to import or delete a savefile.
 
 Then, open the solution in an IDE of your choice. Here are some suggestions:
 
@@ -11,9 +13,7 @@ Then, open the solution in an IDE of your choice. Here are some suggestions:
 - Visual Studio Code (free / cross-platform). See [here](./Visual-Studio-Code) for setup. 
 
 
-Once you have cloned the repository, copy `.env.default` to `.env` and choose a database username and password, and a developer token. The developer token is expected in the Authorization header of any requests that want to import or delete a savefile.
-
-You should then be able to run the server by running 'Docker Compose' in the top toolbar in Visual Studio (or `docker compose up -f docker-compose.yml -f docker-compose.override.yml -d` if using the CLI/an IDE which doesn't support container tools). Verify that all 3 containers start up properly and that they appear healthy. The server should now be live on `localhost` -- try navigating to `localhost/health` in your browser. If it says 'Healthy' this means that the app has successfully started and can connect to the database and Redis.
+Once the server is running, verify that all 3 containers start up properly and that they appear healthy. The server should now be live on `localhost` -- try navigating to `localhost/health` in your browser. If it says 'Healthy' this means that the app has successfully started and can connect to the database and Redis.
 
 ## Setting up a client
 
