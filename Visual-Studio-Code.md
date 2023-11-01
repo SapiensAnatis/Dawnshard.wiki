@@ -6,7 +6,7 @@ Firstly, install the necessary extensions. You will need the following extension
 
 - [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit)
 - [Docker](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-docker)
-- [CSharpier](https://marketplace.visualstudio.com/items?itemName=csharpier.csharpier-vscode)
+- [CSharpier](https://marketplace.visualstudio.com/items?itemName=csharpier.csharpier-vscode) (for code formatting)
 
 Secondly, start the support containers using the command palette and run `Docker Compose Up - Select Services`. Select `docker-compose.yml` and tick every service except `dragaliaapi`.
 
