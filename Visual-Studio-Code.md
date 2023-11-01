@@ -1,5 +1,3 @@
-# Visual Studio Code
-
 If you cannot use Visual Studio or JetBrains Rider, Visual Studio Code can work as an IDE.
 
 Firstly, install the necessary extensions. You will need the following extensions:
