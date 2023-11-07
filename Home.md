@@ -2,21 +2,21 @@ Welcome to the DragaliaAPI wiki!
 
 ## Self-hosting
 
-- [Self hosting guide](wiki/Self-hosting-guide)
-- [Admin tools](wiki/Admin-tools)
+- [Self hosting guide](Self-hosting-guide)
+- [Admin tools](Admin-tools)
 
 ## Contributing
 
-- [Development environment](wiki/Development-environment)
-- [Database migrations](wiki/Database-migrations)
-- [How to add a new endpoint](wiki/How-to-add-a-new-endpoint)
-- [Infrastructure](wiki/Infrastructure)
-- [Testing](wiki/Testing)
+- [Development environment](Development-environment)
+- [Database migrations](Database-migrations)
+- [How to add a new endpoint](How-to-add-a-new-endpoint)
+- [Infrastructure](Infrastructure)
+- [Testing](Testing)
 
 ## Photon (co-op)
 
-- [Setting up Photon Server](wiki/Setting-up-Photon-server)
+- [Setting up Photon Server](Setting-up-Photon-server)
 
 ## Useful resources
 
-- [Test savefiles](wiki/Test-savefiles)
+- [Test savefiles](Test-savefiles)
