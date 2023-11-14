@@ -14,7 +14,7 @@ Welcome to the DragaliaAPI wiki!
 
 ## Code documentation
 
-- [Useful classes](Useful classes)
+- [Useful classes](Useful-classes)
 
 ## Photon (co-op)
 
