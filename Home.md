@@ -12,9 +12,10 @@ Welcome to the DragaliaAPI wiki!
 - [How to add a new endpoint](How-to-add-a-new-endpoint)
 - [Testing](Testing)
 
-## Code documentation
+### Code documentation
 
 - [Useful classes](Useful-classes)
+- [Endeavours](Endeavours)
 
 ## Photon (co-op)
 
