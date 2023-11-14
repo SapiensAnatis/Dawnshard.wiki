@@ -10,8 +10,11 @@ Welcome to the DragaliaAPI wiki!
 - [Development environment](Development-environment)
 - [Database migrations](Database-migrations)
 - [How to add a new endpoint](How-to-add-a-new-endpoint)
-- [Infrastructure](Infrastructure)
 - [Testing](Testing)
+
+## Code documentation
+
+- [Useful classes](Useful classes)
 
 ## Photon (co-op)
 
