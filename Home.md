@@ -24,3 +24,4 @@ Welcome to the DragaliaAPI wiki!
 ## Useful resources
 
 - [Test savefiles](Test-savefiles)
+- [Tutorial values](Tutorial-values)
