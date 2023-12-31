@@ -31,3 +31,14 @@ Check that the postgres container has started properly and check its logs. If th
 
 This is possibly due to database credential issues -- did you set up .env as described at the start of this guide? Alternatively the database is persisted with docker-compose and if the credentials are changed after it has been created then these will now be invalid. To address this, delete the dragaliaapi-pgdata volume in Docker and the database will be recreated on next startup.
 
+## Linting
+
+The codebase is linted by [CSharpier](https://csharpier.com/) which is checked when raising a pull request. CSharpier auto-formats code to a consistent style. 
+
+You can either set up this tool locally or you can use the pre-commit hook which has been set up by running
+
+```
+dotnet tool restore
+dotnet husky install
+```
+
