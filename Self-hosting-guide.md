@@ -17,6 +17,9 @@ services:
     image: ghcr.io/sapiensanatis/dragalia-api:latest
     environment:
       - ASPNETCORE_URLS=http://+:80
+      - PostgresOptions__Username=$POSTGRES_USER
+      - PostgresOptions__Password=$POSTGRES_PASSWORD
+      - PostgresOptions__Database=$POSTGRES_DB
     ports:
       - "80:80"
     links:
