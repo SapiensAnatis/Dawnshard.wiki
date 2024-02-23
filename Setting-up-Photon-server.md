@@ -1,4 +1,6 @@
-**THE FREE 100 CCU PHOTON LICENSE HAS BEEN DISCONTINUED AS OF SEPTEMBER 2023. It is not possible to configure co-op unless you purchase a license or have a Photon Circle membership.**
+**THE FREE 100 CCU PHOTON LICENSE HAS BEEN DISCONTINUED AS OF SEPTEMBER 2023.**
+
+**It is not possible to configure co-op unless you purchase a license. At the time of writing, the cheapest Photon license is 500 CCU for $95 a month, which requires owning a Gaming Circle membership at an additional cost of $125 a month.**
 
 Photon is the technology used to provide co-op functionality for the game. It is a peer-to-peer system with the server acting as one peer. Dragalia makes use of a custom plugin attached to the Photon Server product to manage game state; client expect to receive particular properties and events from the server. The code for the plugin is in the monorepo in DragaliaAPI.Photon.Plugin.
 
@@ -74,7 +76,9 @@ The config values have the following meanings:
 </Limits>
 ```
 
-5. If deploying in production, follow best practices such as:
+5. Optionally, update `bin_Win64/PhotonServer.config` and decrease the `MinimumTimeout` and `MaximumTimeout` values. These will control the amount of time before a player who stops sending packets is kicked from the room. The defaults cause players to leave after between 10 and 30 seconds of inactivity. For Dragalia, it can be beneficial to decrease this so that 1) AI units take over faster in quests and 2) if a player leaves while the room is loading, other players are not locked in the loading screen waiting for them for too long.
+
+6. If deploying in production, follow best practices such as:
 
    - disable debug logging
    - remove the console log appender
