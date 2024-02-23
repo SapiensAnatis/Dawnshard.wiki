@@ -6,7 +6,7 @@ Photon is the technology used to provide co-op functionality for the game. It is
 
 The steps below detail how to set up a Photon server to work with the project, either for local development or production. Note that if you want to run the Photon server for local development, the solution is configured to expect the server SDK placed in the root of the repository (it is git ignored for licensing reasons).
 
-The below instructions are for [v2.1.0](https://github.com/SapiensAnatis/Dawnshard/releases/tag/plugin%40v2.1.0) of the plugin.
+The below instructions are for [v3.2.1](https://github.com/SapiensAnatis/Dawnshard/releases/tag/plugin%40v2.1.0) of the plugin.
 
 ## How to build the plugin
 
@@ -28,14 +28,22 @@ Ensure the plugin is compiled in Release mode before deploying to production.
         <Plugins>
         <Plugin
             Name="GluonPlugin"
-            VERSION="1"
+            Version="v1"
             AssemblyName="DragaliaAPI.Photon.Plugin.dll"
             Type="DragaliaAPI.Photon.Plugin.GluonPluginFactory"
             ApiServerUrl="https://dawnshard.co.uk/"
             StateManagerUrl="https://photonstatemanager.dawnshard.co.uk/"
             DungeonRecordMultiEndpoint="dungeon_record/record_multi"
-            ReplayTimeoutSeconds="30" 
-            BearerToken="yourtoken" />
+            ReplayTimeoutSeconds="30"  
+            EnableSecondaryServer="true"
+            SecondaryViewerIdCriterion="1000000000"
+            SecondaryApiServerUrl="https://orchis.cherrymint.live/2.19.0_20220719103923/"
+            SecondaryStateManagerUrl="https://orchis.cherrymint.live:3000/"
+            SecondaryBearerToken="secondary-token"
+            RandomMatchingStartDelayMs="30000"
+            EnableDiscordIntegration="true"
+            DiscordUrl="https://zena.cherrymint.live/zena/"
+            DiscordBearerToken="discord-token" /> 
         </Plugins>
     </PluginSettings>
 </root>
@@ -46,7 +54,7 @@ The config values have the following meanings:
 | Key                     | Explanation                                                                                         |
 | ----------------------- | --------------------------------------------------------------------------------------------------- |
 | Name                    | Do not change. Name of the plugin as sent to the Dragalia client.                                   |
-| Version                 | Plugin version -- will look in Plugins/GluonPlugin/1/bin for binary files. Can be hot reloaded.    |
+| Version                 | Plugin version -- will look in Plugins/GluonPlugin/1/bin for binary files. Can be hot reloaded.     |
 | AssemblyName            | Do not change. Plugin assembly name.                                                                |
 | Type                    | Do not change. Plugin factory type name.                                                            |
 | ApiServerUrl            | URL of the main API server. Used to make requests for party data.                                   |
@@ -54,6 +62,7 @@ The config values have the following meanings:
 | DungeonRecordMultiEndpoint | Endpoint to call on behalf of players when clearing a quest                                      |
 | ReplayTimeoutSeconds    | The number of seconds players have to confirm whether they want to play again after a clear         |
 | BearerToken             | Token to embed in Authorization header when making requests to the state manager                    |
+| 
 
 4. Update LoadBalancing/GameServer/bin/GameServer.xml.config to increase the maximum property size:
 
