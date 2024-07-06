@@ -7,7 +7,7 @@ environment variables or `appsettings.json` and set `FeatureManagement__<flag_na
 information can be found in the documentation for 
 [.NET Feature Management](https://learn.microsoft.com/en-gb/azure/azure-app-configuration/feature-management-dotnet-reference#feature-flag-configuration).
 
-Some of these flags will only work in conjunction with changes to the client files. For example, the
+Some of these flags will only work when toggled on in conjunction with changes to the client files. For example, the
 `BoostedDailyEndeavourRewards` flag can change the rewards that the server hands out, but a change is needed for the
 client to show the new rewards prior to the endeavour being completed. These changed client files can be built from the 
 [DawnshardMods](https://github.com/SapiensAnatis/DawnshardMods) repository.
