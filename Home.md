@@ -4,6 +4,7 @@ Welcome to the DragaliaAPI wiki!
 
 - [Self hosting guide](Self-hosting-guide)
 - [Admin tools](Admin-tools)
+- [Feature flags](Feature-flags)
 
 ## Contributing
 
