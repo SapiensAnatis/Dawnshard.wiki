@@ -1,4 +1,5 @@
-This page documents known values for `tutorial_status` and `tutorial_flag_list` against particular points in the game's tutorial.
+This page documents known values for `tutorial_status` and `tutorial_flag_list` against particular points in the game's
+tutorial.
 
 ## `tutorial_status`
 
