@@ -1,7 +1,7 @@
 **THE FREE 100 CCU PHOTON LICENSE HAS BEEN DISCONTINUED AS OF SEPTEMBER 2023.**
 
 **It is not possible to configure co-op unless you purchase a license. At the time of writing, the cheapest Photon
-license is 500 CCU for $95 a month, which requires owning a Gaming Circle membership at an additional cost of $125 a
+license is 500 CCU for $95 a month, which requires owning an Industries Circle membership at an additional cost of $250 a
 month.**
 
 Photon is the technology used to provide co-op functionality for the game. It is a peer-to-peer system with the server
