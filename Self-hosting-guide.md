@@ -14,7 +14,7 @@ volumes:
 
 services:
   dragaliaapi:
-    image: ghcr.io/sapiensanatis/dragalia-api:latest
+    image: ghcr.io/sapiensanatis/dragalia-api:4.0.23
     environment:
       - ASPNETCORE_URLS=http://+:80
       - PostgresOptions__Username=$POSTGRES_USER
@@ -68,13 +68,14 @@ The docker-compose file will start the server on port 80, so you can use [Dragal
 
 ## Updating the server
 
-The above `docker-compose.yml` will pull the latest version of the server at the time. However, the server is always being updated and `dragaliaapi:latest` is re-tagged on every commit to `main`. If the server is subsequently updated and you want to get these changes on your local instance, you will need to delete your cached `dragaliaapi:latest` image and re-pull the image.
-
-To do this, you can run
+The above `docker-compose.yml` will pull the latest version of the server at the time. However, the server is always being updated. Each time there is an update to the main server component the `dragalia-api:4.0.23` version will be incremented. You can check the [package page](https://github.com/SapiensAnatis/Dawnshard/pkgs/container/dragalia-api) to see the latest versions. If you want to update your local server, change this tag in the file and run
 
 ```bash
-docker-compose -f docker-compose.yml down --rmi all
+docker-compose -f docker-compose.yml down
 ```
 
-and run the `docker-compose up` command above again, ```--rmi all``` will delete your cached image and it will be re-pulled when running `docker-compose up`.
+and then run the `docker-compose up` command above again.
 
+## Co-op support
+
+Co-op support can be enabled for a self-hosted instance by setting up an instance of Photon Server. A guide for that [can be found on this page](Setting-up-Photon-server). Unfortunately, this is unlikely to be feasible for most players as the licensing costs are incredibly expensive.
