@@ -1,4 +1,4 @@
-Here is a quick guide for getting started with a development environment to contribute to the project. These are similar to the [self-hosting instructions](wiki/Self-hosting-guide) but oriented at developers who wish to contribute to the repository.
+Here is a quick guide for getting started with a development environment to contribute to the project. These are similar to the [self-hosting instructions](Self-hosting-guide) but oriented at developers who wish to contribute to the repository.
 
 ## Cloning and running the repository
 
