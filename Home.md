@@ -17,6 +17,7 @@ Welcome to the DragaliaAPI wiki!
 
 - [Useful classes](Useful-classes)
 - [Endeavours](Endeavours)
+- [Custom entity IDs](Custom-entity-IDs)
 
 ## Photon (co-op)
 
