@@ -54,7 +54,30 @@ HOSTNAME=
 6. Open a command-line inside the folder.
 7. Run the command `docker compose -f docker-compose.yml up -d`.
 8. Using Docker Desktop, check all containers have started correctly, and that there are no errors in the logs.
-9. Check that the server is healthy by using a browser to navigate to `http://localhost/health`. It should return the text `Healthy`.
+9. Check that the server is healthy by using a browser to navigate to `http://localhost/health`. You should see all of the health checks passing:
+
+```json
+{
+  "status": "Healthy",
+  "results": {
+    "self": {
+      "status": "Healthy",
+      "description": null,
+      "data": {}
+    },
+    "ApiContext": {
+      "status": "Healthy",
+      "description": null,
+      "data": {}
+    },
+    "Redis": {
+      "status": "Healthy",
+      "description": null,
+      "data": {}
+    }
+  }
+}
+```
 
 ## Setting up a client
 
