@@ -12,7 +12,7 @@ volumes:
 
 services:
   dragaliaapi:
-    image: ghcr.io/sapiensanatis/dragalia-api:4.0.74-g4c61ace5f1
+    image: ghcr.io/sapiensanatis/dragalia-api:4.0.59
     environment:
       - ASPNETCORE_URLS=http://+:80
       - ConnectionStrings__Postgres=Host=postgres;User ID=${POSTGRES_USER};Password=${POSTGRES_PASSWORD};Database=${POSTGRES_DB}
