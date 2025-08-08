@@ -33,3 +33,21 @@ query {
 ## Savefile import/export
 
 The REST endpoints `GET /api/savefile/export/{viewerId}` and `POST /api/savefile/import/{viewerId}` allow you to manually import / export saves without having to deal with the BaaS system.
+
+## User impersonation
+
+The server offers the ability for you to log in as another user for the purpose of troubleshooting issues that prove difficult to reproduce.
+
+This can be achieved via the website. First, set yourself as an admin in the database:
+
+```
+BEGIN;
+UPDATE "Players" SET "IsAdmin" = true WHERE "ViewerId" = <your viewer id goes here>;
+COMMIT;
+```
+
+Then on the website you will be able to see a user impersonation window:
+
+<img width="313" height="565" alt="image" src="https://github.com/user-attachments/assets/645703c2-fc2e-491b-9b77-3adff5184d02" />
+
+From here you can configure the user you want to impersonate. Obviously, only one impersonation session can be active at a time. You can clear it to log in as yourself again.
