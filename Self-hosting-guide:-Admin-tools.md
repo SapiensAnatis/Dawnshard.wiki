@@ -38,7 +38,7 @@ The REST endpoints `GET /api/savefile/export/{viewerId}` and `POST /api/savefile
 
 The server offers the ability for you to log in as another user for the purpose of troubleshooting issues that prove difficult to reproduce.
 
-This can be achieved via the website. First, set yourself as an admin in the database:
+This can be achieved via the website. First, set yourself up as an admin in the database. This must be done by manually connecting with a database client such as `psql` or PGAdmin -- there is no tool to achieve this yet for security reasons.
 
 ```
 BEGIN;
