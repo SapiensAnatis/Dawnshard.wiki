@@ -1,6 +1,6 @@
 Here is a quick guide for getting started with a self hosting setup. This guide focuses on Windows, but most of the steps should be generally applicable to other operating systems.
 
-## Starting up the server.
+## Starting up the server
 
 1. Install dependencies. On Windows, [Docker Desktop](https://www.docker.com/products/docker-desktop/) is required to set up Docker and run Linux containers.
 2. Create a folder for the server files.
@@ -497,7 +497,4 @@ For more information about the available banner IDs to put in the ID field, see 
 | 1110001 | Platinum Showcase Deluxe | 2021/10/18 06:00:00 | 2021/10/29 05:59:59 |
 | 1110002 | Platinum Showcase Deluxe | 2022/05/30 06:00:00 | 2022/06/03 05:59:59 |
 | 1110003 | Platinum Showcase Deluxe | 2022/08/29 06:00:00 | 2022/09/02 05:59:59 |
-
-
-
 </details>
