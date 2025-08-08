@@ -12,14 +12,7 @@ Aspire file will start the server on port 80, so you can use Dragalipatch (see R
 
 ## Linting
 
-The codebase is linted by [CSharpier](https://csharpier.com/) which is checked when raising a pull request. CSharpier auto-formats code to a consistent style. 
-
-You can either set up this tool locally or you can use the pre-commit hook which has been set up by running
-
-```
-dotnet tool restore
-dotnet husky install
-```
+See [the linting page](./Development: Linting)
 
 ## Tests
 
