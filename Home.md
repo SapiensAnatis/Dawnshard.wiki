@@ -5,7 +5,7 @@ Welcome to the DragaliaAPI wiki!
 - [[Getting started|Self-hosting:-Getting-started]]
 - [[Photon server|Self-hosting:-Photon-server]]
 - [[Customisation|Self-hosting:-Customisation]]
-- [[Admin tools|Self-hosting:-Server-administration-tools]]
+- [[Admin tools|Self-hosting:-Admin-tools]]
 - [[Feature flags|Self-hosting:-Feature-flags]]
 
 ## Development and contributing
