@@ -109,6 +109,6 @@ would like to include the website in your self-hosted deployment.
 
 ## Co-op support
 
-Co-op support can be enabled for a self-hosted instance by setting up an instance of Photon Server. A guide for that [can be found on this page](Setting-up-Photon-server). Unfortunately, this is unlikely to be feasible for most players as the licensing costs are incredibly expensive.
+Co-op support can be enabled for a self-hosted instance by setting up an instance of Photon Server. A guide for that [[can be found on this page|Self-hosting:-Photon-server]]. Unfortunately, this is unlikely to be feasible for most players as the licensing costs are incredibly expensive.
 
 
