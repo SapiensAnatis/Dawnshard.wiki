@@ -2,6 +2,8 @@ The server has a number of admin backend tools to help with development and/or a
 
 ## GraphQL
 
+**Removed in version 4.0.106.** (https://github.com/SapiensAnatis/Dawnshard/pull/1376)
+
 The server has a GraphQL endpoint at `/api/savefile/graphql` which exposes admin functionality for querying/mutating player savefiles.
 
 ### Example queries:
