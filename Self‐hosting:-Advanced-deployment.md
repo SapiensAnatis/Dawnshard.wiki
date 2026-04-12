@@ -64,7 +64,7 @@ $ touch ./config/Caddyfile
 
 Set the contents of the Caddyfile to be as follows:
 
-```
+```Caddyfile
 :80, :443 {
 	# Block external access to healthchecks
 	respond /health 404
