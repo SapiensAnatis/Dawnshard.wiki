@@ -100,9 +100,10 @@ This guide has set up a Caddy proxy serving the website and backend over HTTP, b
 Fortunately, HTTPS is really simple to achieve with Caddy, particularly if you are able to use Let's Encrypt or other free CAs to get certificates. The simplest version of this will look like:
 
 1. Change the `:80` directive above to a domain that you own like `mydragalia.com`
-2. Add a DNS record to your registrar so that `mydragalia.com` resolves to the IP of the machine running Caddy
-3. Start the Docker Compose stack, and wait for Caddy to complete the ACME challenge and acquire a certificate
-4. You should now be able to access the server at `https://mydragalia.com`
+2. Update the Compose file to bind Caddy's HTTPS port as well by adding `- 443:443`
+3. Add a DNS record to your registrar so that `mydragalia.com` resolves to the IP of the machine running Caddy
+4. Start the Docker Compose stack, and wait for Caddy to complete the ACME challenge and acquire a certificate
+5. You should now be able to access the server at `https://mydragalia.com`
 
 However, the setup will look different if you need to use self-signed certificates, or if you have purchased a certificate and need to provide the file to Caddy, or if you use Cloudflare proxying, or any number of other reasons. Because of these variances, the process to deploy to a domain cannot be documented in great detail here. Instead, Caddy itself has great documentation which is worth reading: https://caddyserver.com/docs
 
