@@ -8,7 +8,7 @@ For this guide, we will use Caddy, as it is by far the simplest reverse proxy to
 
 ## New Compose file
 
-You will need to update the Docker Compose file to add the website and Caddy, and remove the existing published port from the API server.
+You will need to update the Docker Compose file to add the website and Caddy, and remove the existing published port from the API server. Instead, Caddy will listen on the HTTPS port (80) and distribute requests between the API and website.
 
 ```diff
 volumes:
@@ -20,7 +20,6 @@ volumes:
 +    image: docker.io/caddy:2
 +    ports:
 +      - 80:80
-+      - 443:443
 +    volumes:
 +      - ./config:/etc/caddy
 +      - caddydata:/data
@@ -67,7 +66,7 @@ $ mkdir -p ./config && touch ./config/Caddyfile
 Set the contents of the Caddyfile to be as follows:
 
 ```Caddyfile
-:80, :443 {
+:80 {
 	# Block external access to healthchecks
 	respond /health 404
 	respond /ping 404
