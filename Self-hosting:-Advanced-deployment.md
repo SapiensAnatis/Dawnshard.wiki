@@ -8,7 +8,7 @@ For this guide, we will use Caddy, as it is by far the simplest reverse proxy to
 
 ## New Compose file
 
-You will need to update the Docker Compose file to add the website and Caddy, and remove the existing published port from the API server. Instead, Caddy will listen on the HTTPS port (80) and distribute requests between the API and website.
+You will need to update the Docker Compose file to add the website and Caddy, and remove the existing published port from the API server. Instead, Caddy will listen on HTTP port 80 and distribute requests between the API and website.
 
 ```diff
 volumes:
@@ -21,8 +21,8 @@ volumes:
 +    ports:
 +      - 80:80
 +    volumes:
-+      - ./config:/etc/caddy
-+      - caddydata:/data
++      - ./config:/etc/caddy # Caddyfile
++      - caddydata:/data     # persistent storage for certificates, secrets, etc.
  
    dragaliaapi:
      image: ghcr.io/sapiensanatis/dragalia-api:4.0.59
@@ -57,7 +57,7 @@ Again, `dawnshard-website:1.0.138` will increment each time there is a new versi
 
 ## Caddy
 
-Then, in the same folder as the compose file, create a new Caddyfile which will be mounted into the container:
+Next, in the same folder as the compose file, create a new Caddyfile which will be mounted into the container:
 
 ```bash
 $ mkdir -p ./config && touch ./config/Caddyfile
@@ -66,7 +66,7 @@ $ mkdir -p ./config && touch ./config/Caddyfile
 Set the contents of the Caddyfile to be as follows:
 
 ```Caddyfile
-:80 {
+localhost:80 {
 	# Block external access to healthchecks
 	respond /health 404
 	respond /ping 404
@@ -81,7 +81,51 @@ Set the contents of the Caddyfile to be as follows:
 }
 ```
 
+## Running
 
+As before, start Docker compose:
 
+```
+$ docker compose up
+```
+
+Hopefully the containers should come up, and then if you go to `http://localhost` in a browser the website will be accessible. This should also be the URL you input into DragaliPatch.
+
+Check that the API is reachable as well by going to the News page: no entries will show (as there are no entries in the `NewsItems` table) but if the page renders properly and the logs show successful API calls like `[22:18:54 INF Serilog.AspNetCore.RequestLoggingMiddleware] HTTP GET /api/news responded 200 in 179.2666 ms`, then the website can talk to the API which can talk to the database, so everything has probably worked.
+
+## HTTPS
+
+This guide has set up a Caddy proxy serving the website and backend over HTTP, but you may wish to allow public access, in which case it is important to ensure connections to the server and website are encrypted with HTTPS.
+
+Fortunately, HTTPS is really simple to achieve with Caddy, particularly if you are able to use Let's Encrypt to get certificates. The simplest version of this will look like:
+
+1. Change the `:80` directive above to a domain that you own like `mydragalia.com`
+2. Add a DNS record to your registrar so that `mydragalia.com` resolves to the IP of the machine running Caddy
+3. Start the Docker Compose stack, and wait for Caddy to complete the ACME challenge and acquire a certificate
+4. You should now be able to access the server at `https://mydragalia.com`
+
+However, the setup will look different if you need to use self-signed certificates, or if you have purchased a certificate and need to provide the file to Caddy... for this reason the process to deploy to a domain cannot be documented in great detail here. Instead, Caddy itself has great documentation which is worth reading: https://caddyserver.com/docs
+
+## Assets
+
+You may also wish to host your own asset server instead of using `cdn.minty.sbs`. 
+
+This is quite difficult to do as you need a local copy of the ~10 GB of assets the game needs to function. The total for all locales including historic assets (for event re-runs) is over 50 GB. And the copyright situation around distributing these files is dubious at best. There is also additional complexity caused by the fact that both Dawnshard and Orchis have modified these files and have custom ones pushed to the public CDN. That said, Dawnshard can run with the vanilla manifest, but you will have to disable some feature flags.
+
+If you can get past that, though, the important information to know is that the game will request asset bundles using this form of URL:
+
+```
+https://your-cdn-from-dragalipatch.com/dl/assetbundles/Android/2D/2D2SW3EBCBMBJI3BOZTFZXNTK2RLU4GIZJBFNSJXTGU5FFOWTF3Q
+https://your-cdn-from-dragalipatch.com/dl/assetbundles/iOS/2D/2D2SW3EBCBMBJI3BOZTFZXNTK2RLU4GIZJBFNSJXTGU5FFOWTF3Q
+```
+
+It will also request manifests (file lists) using these URLs - these must serve the original encrypted manifest blob, i.e. from https://github.com/CerisWhite/DLABM.
+
+```
+https://minty.sbs/dl/manifests/Android/dsv2android/assetbundle.manifest
+https://minty.sbs/dl/manifests/iOS/dsv2android/assetbundle.en_eu.manifest
+```
+
+You will need to set up a file server like Caddy or an S3 bucket to serve these files. You can also use https://github.com/DragaliaLostRevival/dragalia-cdn to handle the routing logic, but it does expect files to be laid out with a certain directory structure.
 
 
