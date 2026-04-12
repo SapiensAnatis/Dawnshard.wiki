@@ -6,7 +6,7 @@ For this guide, we will use Caddy, as it is by far the simplest reverse proxy to
 
 ## New Compose file
 
-You will need to update the Docker Compose file to add the website and Caddy, and remove the existing published port from the API server
+You will need to update the Docker Compose file to add the website and Caddy, and remove the existing published port from the API server.
 
 ```diff
 volumes:
