@@ -59,7 +59,7 @@ Again, `dawnshard-website:1.0.138` will increment each time there is a new versi
 Then, in the same folder as the compose file, create a new Caddyfile which will be mounted into the container:
 
 ```bash
-$ touch ./config/Caddyfile
+$ mkdir -p ./config && touch ./config/Caddyfile
 ```
 
 Set the contents of the Caddyfile to be as follows:
