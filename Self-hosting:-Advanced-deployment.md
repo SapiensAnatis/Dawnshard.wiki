@@ -66,7 +66,7 @@ $ mkdir -p ./config && touch ./config/Caddyfile
 Set the contents of the Caddyfile to be as follows:
 
 ```Caddyfile
-localhost:80 {
+:80 {
 	# Block external access to healthchecks
 	respond /health 404
 	respond /ping 404
