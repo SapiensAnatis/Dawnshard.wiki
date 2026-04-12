@@ -36,7 +36,7 @@ volumes:
 +  website:
 +    image: ghcr.io/sapiensanatis/dawnshard-website:1.0.138
 +    environment:
-+      - DAWNSHARD_API_URL_SSR=http://dragaliaapi:80
++      - DAWNSHARD_API_URL_SSR=http://dragaliaapi:8080
  
    postgres:
      image: postgres:17
@@ -56,6 +56,29 @@ Again, `dawnshard-website:1.0.138` will increment each time there is a new versi
 
 ## Caddy
 
+Then, in the same folder as the compose file, create a new Caddyfile which will be mounted into the container:
+
+```bash
+$ touch ./config/Caddyfile
+```
+
+Set the contents of the Caddyfile to be as follows:
+
+```
+:80, :443 {
+	# Block external access to healthchecks
+	respond /health 404
+	respond /ping 404
+	respond /metrics 404
+
+	reverse_proxy /api/*                   dragaliaapi:8080 # Website API
+	reverse_proxy /2.19.0_20220714193707/* dragaliaapi:8080 # Android
+	reverse_proxy /2.19.0_20220719103923/* dragaliaapi:8080 # iOS
+	reverse_proxy /dragalipatch/config     dragaliaapi:8080 # Dragalipatch
+
+	reverse_proxy website:3000 # Any other traffic not matching the above goes to the website
+}
+```
 
 
 
