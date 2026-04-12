@@ -27,7 +27,7 @@ volumes:
        - ConnectionStrings__Postgres=Host=postgres;User ID=${POSTGRES_USER};Password=${POSTGRES_PASSWORD};Database=${POSTGRES_DB}
        - ConnectionStrings__Redis=redis
 -    ports:
--      - "80:8080" # listen on port 80; public HTTP port
+-      - "80:8080"
      env_file:
        - .env
 
