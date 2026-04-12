@@ -1,3 +1,5 @@
+Note: this guide assumes you have completed the steps found in [[the basic self-hosting guide|Self-hosting:-Getting-started]] first.
+
 Once you have a basic server running, you may wish to expand this by adding the website and deploying onto a public domain.
 
 Because the API does not support CORS, and because you want to serve the API and website from the same port anyway, the best way to do this is to put a reverse proxy in front of those two containers.
