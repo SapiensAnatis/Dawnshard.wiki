@@ -14,17 +14,16 @@ services:
   dragaliaapi:
     image: ghcr.io/sapiensanatis/dragalia-api:4.0.59
     environment:
-      - ASPNETCORE_URLS=http://+:80
       - ConnectionStrings__Postgres=Host=postgres;User ID=${POSTGRES_USER};Password=${POSTGRES_PASSWORD};Database=${POSTGRES_DB}
       - ConnectionStrings__Redis=redis
     ports:
-      - "80:80"
+      - "80:8080" # listen on port 80; public HTTP port
     env_file:
       - .env
 
   postgres:
     hostname: postgres
-    image: postgres:16
+    image: postgres:17
     env_file:
       - .env
     volumes:
@@ -32,7 +31,7 @@ services:
 
   redis:
     hostname: redis
-    image: redis:7
+    image: redis:8
 ```
 
 4. Make a file next to the `docker-compose.yaml` called `.env`. Populate it with credentials from the server, like in the below example, but choose your own values. Do **not** copy and paste these ones, especially if your instance will be accessible via the Internet.
@@ -101,11 +100,7 @@ port, using the image [dawnshard-website](https://github.com/SapiensAnatis/Dawns
 image, but the website loads data from DragaliaAPI and browsers will refuse to make requests to it because it does not
 support CORS.
 
-At this time, the easiest way to run the website is behind a reverse proxy, so that it and the API can serve from
-the same origin.
-
-CORS support could be implemented via configuration, depending on if there is interest. Contact the maintainer if you
-would like to include the website in your self-hosted deployment.
+See [[the advanced self-hosting guide|Self-hosting:-Advanced-deployment]] for more information on how to achieve this.
 
 ## Co-op support
 
