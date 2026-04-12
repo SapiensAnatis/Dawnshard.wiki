@@ -113,11 +113,13 @@ Co-op support can be enabled for a self-hosted instance by setting up an instanc
 If you are on Linux and you get an error like this:
 
 ```
-Error response from daemon: failed to set up container networking: driver failed programming external connectivity 
-on endpoint test-dragaliaapi-1 (a1d851d369cb64e41f81f260f5471237a5ea029e3b0074daeca70a0d591f0f17): error while calling
-RootlessKit PortManager.AddPort(): cannot expose privileged port 80, you can add 'net.ipv4.ip_unprivileged_port_start=80' 
-to /etc/sysctl.conf (currently 1024), or set CAP_NET_BIND_SERVICE on rootlesskit binary, or choose a larger port number (>= 1024):
-listen tcp4 0.0.0.0:80: bind: permission denied
+Error response from daemon: failed to set up container networking: driver failed 
+programming external connectivity on endpoint test-dragaliaapi-1 
+(a1d851d369cb64e41f81f260f5471237a5ea029e3b0074daeca70a0d591f0f17): error
+while calling RootlessKit PortManager.AddPort(): cannot expose privileged port 80, 
+you can add 'net.ipv4.ip_unprivileged_port_start=80' to /etc/sysctl.conf (currently 1024),
+or set CAP_NET_BIND_SERVICE on rootlesskit binary, or choose a larger port 
+number (>= 1024): listen tcp4 0.0.0.0:80: bind: permission denied
 ```
 
 This is because you are running Docker in non-root mode and binding to ports below 1024 is forbidden unless you are root. To change this setting, as root, create a file called `/etc/sysctl.d/40-ports.conf` (the exact number does not matter) with this content:
