@@ -1,4 +1,4 @@
-Note: this guide assumes you have completed the steps found in [[the basic self-hosting guide|Self-hosting:-Getting-started]] first.
+**Note**: this guide assumes you have completed the steps found in [[the basic self-hosting guide|Self-hosting:-Getting-started]] first.
 
 Once you have a basic server running, you may wish to expand this by adding the website and deploying onto a public domain.
 
