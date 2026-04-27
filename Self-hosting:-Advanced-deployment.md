@@ -116,15 +116,17 @@ This is quite difficult to do as you need a local copy of the ~10 GB of assets t
 If you can get past that, though, the important information to know is that the game will request asset bundles using this form of URL:
 
 ```
-https://your-cdn-from-dragalipatch.com/dl/assetbundles/Android/2D/2D2SW3EBCBMBJI3BOZTFZXNTK2RLU4GIZJBFNSJXTGU5FFOWTF3Q
-https://your-cdn-from-dragalipatch.com/dl/assetbundles/iOS/2D/2D2SW3EBCBMBJI3BOZTFZXNTK2RLU4GIZJBFNSJXTGU5FFOWTF3Q
+https://dragalialost.akamaized.net/dl/assetbundles/Android//ZL/ZLDGSOMZUS5EGWNIW3EMPCDOFMDRTRZVXCYMDSQ2RTAEWRFH24JQ
+https://dragalialost.akamaized.net/dl/assetbundles/iOS/2D/2D2SW3EBCBMBJI3BOZTFZXNTK2RLU4GIZJBFNSJXTGU5FFOWTF3Q
 ```
+
+where `dragalialost.akamaized.net` is replaced with the CDN URL chosen in Dragalipatch (or a static value of `minty.sbs` using the patched iOS IPA)
 
 It will also request manifests (file lists) using these URLs - these must serve the original encrypted manifest blob, i.e. from https://github.com/CerisWhite/DLABM.
 
 ```
-https://minty.sbs/dl/manifests/Android/dsv2android/assetbundle.manifest
-https://minty.sbs/dl/manifests/iOS/dsv2android/assetbundle.en_eu.manifest
+https://dragalialost.akamaized.net/dl/manifests/Android/dsv2android/assetbundle.manifest
+https://dragalialost.akamaized.net/dl/manifests/iOS/dsv2android/assetbundle.en_eu.manifest
 ```
 
 You will need to set up a file server like Caddy or an S3 bucket to serve these files. You can also use https://github.com/DragaliaLostRevival/dragalia-cdn to handle the routing logic, but it does expect files to be laid out with a certain directory structure.
