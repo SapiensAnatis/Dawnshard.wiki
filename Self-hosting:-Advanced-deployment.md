@@ -117,10 +117,13 @@ If you can get past that, though, the important information to know is that the 
 
 ```
 https://dragalialost.akamaized.net/dl/assetbundles/Android//ZL/ZLDGSOMZUS5EGWNIW3EMPCDOFMDRTRZVXCYMDSQ2RTAEWRFH24JQ
-https://dragalialost.akamaized.net/dl/assetbundles/iOS/2D/2D2SW3EBCBMBJI3BOZTFZXNTK2RLU4GIZJBFNSJXTGU5FFOWTF3Q
+https://dragalialost.akamaized.net/dl/assetbundles/iOS//2D/2D2SW3EBCBMBJI3BOZTFZXNTK2RLU4GIZJBFNSJXTGU5FFOWTF3Q
 ```
 
-where `dragalialost.akamaized.net` is replaced with the CDN URL chosen in Dragalipatch (or a static value of `minty.sbs` using the patched iOS IPA)
+Where:
+
+- `dragalialost.akamaized.net` is replaced with the CDN URL chosen in Dragalipatch (or a static value of `minty.sbs` using the patched iOS IPA)
+- the double slash is **not** a typo
 
 It will also request manifests (file lists) using these URLs - these must serve the original encrypted manifest blob, i.e. from https://github.com/CerisWhite/DLABM.
 
